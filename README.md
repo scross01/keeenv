@@ -7,13 +7,13 @@
 Dynamically fetch and run with `uvx`
 
 ```shell
-uvx https://github.com/scross01/keeenv.git
+uvx keeenv
 ```
 
 Install locally with `uv`
 
 ```shell
-uv tool install https://github.com/scross01/keeenv.git
+uv tool install keeenv
 keeenv
 ```
 
@@ -252,7 +252,7 @@ DATABASE_URL = ${"Production Database"."Connection String"}
 
 ### Behavior and logging
 
-The tool prints shell-safe `export` commands to stdout to be consumed by your shell (e.g., using `eval "$(keeenv)"`).
+The tool prints shell-safe `export` commands to stdout to be consumed by your shell (e.g., using `eval "$(keeenv eval)"`).
 
 Logging goes to stderr and can be controlled by `--quiet`/`--verbose`.
 
@@ -305,24 +305,24 @@ eval unset $(keeenv list)
 ```
 
 ```shell
-eval "$(keeenv --config ./secrets/.keeenv --strict --verbose)"
+eval "$(keeenv eval --config ./secrets/.keeenv --strict --verbose)"
 ```
 
 ## Why keeenv? The challenges with .env files
 
-.env files are a very convinient way to set local project variables and are often used system credientials and api keys. But storing sensitive information in open text files has some challenges and concerns:
+.env files are a very convenient way to set local project variables and are often used for system credentials and api keys. But storing sensitive information in open text files has some challenges and concerns:
 
-- While .env file aim to seaparte API keys from code there is still a chance .env files can be accidentally committed to version control systems like Git. Once committed, API keys become part of the permanent history and are difficult to remove completely. Even with .gitignore, developers may forget to add it or accidentally commit it
+- While .env file aim to separate API keys from code there is still a chance .env files can be accidentally committed to version control systems like Git. Once committed, API keys become part of the permanent history and are difficult to remove completely. Even with .gitignore, developers may forget to add it or accidentally commit it
 - API keys stored in .env files are only as secure as the local machine. If you account is compromised, or accessed by unauthorized users, all API keys are exposed.
 - .env files are typically stored in plain text. Even with file system encryption, the keys are decrypted when the file is read. No additional layer of protection beyond basic file permissions
-- Rotating API keys requires updating .env files, potentiall across multiple projects and across multiple machines. This is a manual process prone to human error and risk of inconsistent or broken environments if some developers don't update their keys.
-- Different keys may be used for different projects or for seapratation of staging, testing, and production environments, but the key themselves lack identification of therr usage type.
+- Rotating API keys requires updating .env files, potentially across multiple projects and across multiple machines. This is a manual process prone to human error and risk of inconsistent or broken environments if some developers don't update their keys.
+- Different keys may be used for different projects or for separation of staging, testing, and production environments, but the key themselves lack identification of their usage type.
 
 **keeenv** addresses many of the downsides of traditional .env files by leveraging a dedicated password manager with proper encryption and access controls.
 
 - 🔐 Integrates with KeePass for secure password management
 - ✳️ Dynamically fetches API keys rather than storing them in plain text
-- 📍 Uses placeholder syntax to reference stored secrets, making is easier to validate the appropriate credentils are being used.
+- 📍 Uses placeholder syntax to reference stored secrets, making is easier to validate the appropriate credentials are being used.
 - 📄 Avoids storing sensitive data in local configuration files
 
 The key principle is to never store secrets in code or configuration files - instead, fetch them securely at runtime from a trusted source.
@@ -333,7 +333,7 @@ You can use a single common Keepass file to shared secrets across projects, or c
 
 ### Adding new passwords and keys to Keepass from the command line
 
-A convinient was to add new keys to the database is to use the [KeypassXC CLI](https://keepassxc.org/docs/KeePassXC_UserGuide#_command_line_tool)
+A convenient way to add new keys to the database is to use the [KeypassXC CLI](https://keepassxc.org/docs/KeePassXC_UserGuide#_command_line_tool)
 
 Create a Keepass database if you don't have one already
 
